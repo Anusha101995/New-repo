@@ -1,0 +1,24 @@
+#!bin/bash
+
+REPOSITORIES=$(pwd)  # Current directory as base for repos
+
+echo "Starting Git updates at $(date)"
+echo "=================================="
+
+for REPO in $(ls "$REPOSITORIES/"); do
+  if [ -d "$REPOSITORIES/$REPO" ]; then
+    echo "Updating $REPOSITORIES/$REPO at $(date)"
+    if [ -d "$REPOSITORIES/$REPO/.git" ]; then
+      cd "$REPOSITORIES/$REPO"
+      git fetch --quiet
+      git pull --ff-only || echo "Pull failed or conflicts - manual intervention needed"
+      cd "$REPOSITORIES"
+    else
+      echo "Skipping $REPO (no .git folder)"
+    fi
+    echo "Done with $REPO"
+    echo ""
+  fi
+done
+
+echo "All updates completed at $(date)"
